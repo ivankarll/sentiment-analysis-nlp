@@ -35,8 +35,12 @@ The application provides a real-time interface for users to input text and recei
    ```bash
    python app.py
 
+---
+
 ## Usage
 Once the server is running, open your web browser and navigate to http://127.0.0.1:5000. Enter any text into the input field to see the predicted sentiment.
+
+---
 
 ## Features
 * Neural Network Inference: Real-time sentiment classification.
