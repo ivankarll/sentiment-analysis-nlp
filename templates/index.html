@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Sentiment Analysis Chatbox</h1>
+
+    <form method="POST">
+        <textarea name="text" rows="5" cols="40" placeholder="Type how you feel..."></textarea>
+        <br><br>
+        <button type="submit">Analyze Sentiment</button>
+
+        {% if result %}
+            <h2>Result: {{ result }}</h2>
+        {% endif %}
+    </form>
+
+</body>
+</html>
