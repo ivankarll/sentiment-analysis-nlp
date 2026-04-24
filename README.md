@@ -46,12 +46,3 @@ Once the server is running, open your web browser and navigate to http://127.0.0
 * Neural Network Inference: Real-time sentiment classification.
 * Responsive UI: A clean, user-friendly interface designed with CSS.
 * Comprehensive Documentation: Full training workflow available in the included Jupyter Notebook.
-
----
-
-### Quick Reminder
-When you create this file in VS Code:
-1.  Click **New File** and name it `README.md`.
-2.  Paste the text above.
-3.  Since you are adding files **individually**, don't forget to run:
-    `git add README.md`
