@@ -1,79 +1,276 @@
-/* General Page Styling */
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f0f7f0; /* Very light mint green */
-    color: #2d4739; /* Dark forest green for readability */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    margin: 0;
+* {
+    box-sizing: border-box;
 }
 
-/* Header Styling */
-h1 {
-    color: #1b5e20; /* Deep green */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eefcf2 0%, #cfe8ff 100%);
+    color: #14213d;
+    transition: background 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+    color: #f8fafc;
+}
+
+.background-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow-one {
+    width: 280px;
+    height: 280px;
+    background: #4ade80;
+    top: -60px;
+    left: -60px;
+}
+
+.glow-two {
+    width: 320px;
+    height: 320px;
+    background: #60a5fa;
+    right: -80px;
+    bottom: -100px;
+}
+
+.app-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.card {
+    width: min(100%, 560px);
+    padding: 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+body.dark-mode .card {
+    background: rgba(15, 23, 42, 0.82);
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 16px;
     margin-bottom: 20px;
 }
 
-/* Container for the form and result */
-form, .result-container {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    width: 100%;
-    max-width: 450px;
+.eyebrow {
+    margin: 0 0 6px;
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #16a34a;
+    font-weight: 700;
 }
 
-/* Textarea styling */
+h1 {
+    margin: 0;
+    font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+    color: #14532d;
+}
+
+body.dark-mode h1 {
+    color: #bbf7d0;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+body.dark-mode .subtitle {
+    color: #cbd5e1;
+}
+
+.dark-toggle {
+    border: none;
+    border-radius: 999px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    background: #e2e8f0;
+    font-size: 1.1rem;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.dark-toggle:hover {
+    transform: translateY(-1px);
+}
+
+body.dark-mode .dark-toggle {
+    background: #334155;
+}
+
+.analysis-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
 textarea {
     width: 100%;
-    padding: 15px;
-    border: 2px solid #a5d6a7;
-    border-radius: 8px;
-    font-size: 16px;
-    resize: none;
-    box-sizing: border-box; /* Ensures padding doesn't break width */
-    outline: none;
-    transition: border-color 0.3s ease;
+    min-height: 140px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+    font-size: 1rem;
+    resize: vertical;
+    background: rgba(248, 250, 252, 0.92);
+    color: inherit;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 textarea:focus {
-    border-color: #4caf50;
+    border-color: #22c55e;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
 }
 
-/* Button styling */
-button {
-    background-color: #4caf50;
-    color: white;
+.analyze-btn {
     border: none;
-    padding: 12px 24px;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 6px;
+    border-radius: 999px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.1s ease;
-    margin-top: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
 }
 
-button:hover {
-    background-color: #388e3c;
+.analyze-btn:hover {
+    transform: translateY(-2px);
 }
 
-button:active {
-    transform: scale(0.98);
+.analyze-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
 }
 
-/* Result styling */
-h2 {
-    margin-top: 25px;
-    padding: 15px;
-    background-color: #e8f5e9;
-    border-left: 5px solid #2e7d32;
-    border-radius: 4px;
-    color: #1b5e20;
-    font-size: 1.2rem;
+.result {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.95), rgba(239, 246, 255, 0.95));
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .result {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(17, 24, 39, 0.95));
+}
+
+.hidden {
+    display: none;
+}
+
+.sentiment-label {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.result-message {
+    margin: 0 0 12px;
+    color: #4b5563;
+}
+
+body.dark-mode .result-message {
+    color: #cbd5e1;
+}
+
+.positive {
+    color: #16a34a;
+}
+
+.negative {
+    color: #dc2626;
+}
+
+.neutral {
+    color: #eab308;
+}
+
+.confidence-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.confidence-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+body.dark-mode .progress-bar {
+    background: #475569;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e 0%, #60a5fa 100%);
+    transition: width 0.5s ease;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 600px) {
+    .card {
+        padding: 24px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dark-toggle {
+        align-self: flex-end;
+    }
 }

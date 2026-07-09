@@ -1,22 +1,130 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Sentiment Analyzer</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Insight</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
 
-    <h1>Sentiment Analysis Chatbox</h1>
+    <main class="app-shell">
+        <section class="card">
+            <div class="header">
+                <div>
+                    <p class="eyebrow">AI-powered</p>
+                    <h1>Sentiment Insight</h1>
+                    <p class="subtitle">Understand the emotional tone of any message in seconds.</p>
+                </div>
+                <button id="darkModeToggle" class="dark-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+            </div>
 
-    <form method="POST">
-        <textarea name="text" rows="5" cols="40" placeholder="Type how you feel..."></textarea>
-        <br><br>
-        <button type="submit">Analyze Sentiment</button>
+            <form id="analysisForm" class="analysis-form">
+                <label for="textInput" class="sr-only">Message to analyze</label>
+                <textarea id="textInput" name="text" placeholder="Type a sentence like: 'I absolutely love this app!'"></textarea>
+                <button id="analyzeBtn" class="analyze-btn" type="submit">
+                    Analyze Sentiment
+                </button>
+            </form>
 
-        {% if result %}
-            <h2>Result: {{ result }}</h2>
-        {% endif %}
-    </form>
+            <div id="result" class="result hidden" aria-live="polite">
+                <div id="sentimentLabel" class="sentiment-label">Awaiting your message…</div>
+                <p id="resultMessage" class="result-message">Your sentiment result will appear here.</p>
+                <div class="confidence-container">
+                    <div class="confidence-meta">
+                        <span>Confidence</span>
+                        <span id="confidenceText">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="confidenceBar" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
+    <script>
+        const darkToggle = document.getElementById("darkModeToggle");
+        const analysisForm = document.getElementById("analysisForm");
+        const textInput = document.getElementById("textInput");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const resultBox = document.getElementById("result");
+        const sentimentLabel = document.getElementById("sentimentLabel");
+        const resultMessage = document.getElementById("resultMessage");
+        const confidenceBar = document.getElementById("confidenceBar");
+        const confidenceText = document.getElementById("confidenceText");
+
+        darkToggle.addEventListener("click", () => {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            darkToggle.innerHTML = isDark ? "☀️" : "🌙";
+            darkToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        });
+
+        textInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                analyzeBtn.click();
+            }
+        });
+
+        analysisForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = textInput.value.trim();
+
+            if (!text) {
+                sentimentLabel.textContent = "Please enter a message first.";
+                sentimentLabel.className = "sentiment-label neutral";
+                resultMessage.textContent = "A short sentence is needed for analysis.";
+                confidenceBar.style.width = "0%";
+                confidenceText.textContent = "0%";
+                resultBox.classList.remove("hidden");
+                return;
+            }
+
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = "Analyzing...";
+            resultBox.classList.remove("hidden");
+            sentimentLabel.textContent = "Analyzing your message...";
+            sentimentLabel.className = "sentiment-label";
+            resultMessage.textContent = "Please wait while the model evaluates the tone.";
+            confidenceBar.style.width = "0%";
+            confidenceText.textContent = "0%";
+
+            try {
+                const formData = new FormData();
+                formData.append("text", text);
+
+                const response = await fetch("{{ url_for('analyze') }}", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Analysis failed");
+                }
+
+                const toneClass = data.tone === "positive" ? "positive" : "negative";
+                sentimentLabel.textContent = `${data.label} ${data.emoji}`;
+                sentimentLabel.className = `sentiment-label ${toneClass}`;
+                resultMessage.textContent = data.message;
+                confidenceBar.style.width = `${data.confidence}%`;
+                confidenceText.textContent = `${data.confidence}%`;
+            } catch (error) {
+                sentimentLabel.textContent = "Analysis failed";
+                sentimentLabel.className = "sentiment-label neutral";
+                resultMessage.textContent = error.message || "Something went wrong. Please try again.";
+                confidenceBar.style.width = "0%";
+                confidenceText.textContent = "0%";
+            } finally {
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = "Analyze Sentiment";
+            }
+        });
+    </script>
 </body>
 </html>
